@@ -13,11 +13,11 @@ if (env.IsProduction())
 {
     Console.WriteLine("--> Using SqlServer Db");
     // Uncomment when you have SQL Server configured
-    // builder.Services.AddDbContext<AppDbContext>(opt =>
-    //     opt.UseSqlServer(configuration.GetConnectionString("PlatformsConn")));
-    
     builder.Services.AddDbContext<AppDbContext>(opt =>
-        opt.UseInMemoryDatabase("InMem"));
+        opt.UseSqlServer(configuration.GetConnectionString("PlatformsConn")));
+    
+    // builder.Services.AddDbContext<AppDbContext>(opt =>
+    //     opt.UseInMemoryDatabase("InMem"));
 }
 else
 {
