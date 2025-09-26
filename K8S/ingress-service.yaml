@@ -17,7 +17,7 @@ spec:
                 name: platforms-clusterip-service
                 port:
                   number: 80
-          - path: /api/commands
+          - path: /api/commands/platforms
             pathType: Prefix
             backend:
               service:
