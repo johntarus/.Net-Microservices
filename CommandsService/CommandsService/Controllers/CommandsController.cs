@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CommandsService.Controllers;
 
-[Route("api/c/platforms/{platformId}/[controller]")]
+[Route("api/commands/platforms/{platformId}/[controller]")]
 [ApiController]
 public class CommandsController(ICommandRepo commandRepo, IMapper mapper) : ControllerBase
 {
