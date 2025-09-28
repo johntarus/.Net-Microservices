@@ -1,5 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using PlatformService.AsyncDataService;
 using PlatformService.Dtos;
 using PlatformService.Models;
 using PlatformService.SyncDataServices.Http;
@@ -9,7 +10,7 @@ namespace PlatformService.Controllers
     [Route("api/[controller]")]
     [ApiController]
     public class PlatformsController(
-        IPlatformRepo repository,
+        IPlatformRepo repository, IMessageBusClient messageBusClient,
         IMapper mapper, ICommandDataClient commandDataClient) : ControllerBase
     {
         [HttpGet]
@@ -58,7 +59,7 @@ namespace PlatformService.Controllers
             {
                 var platformPublishedDto = mapper.Map<PlatformPublishedDto>(platformReadDto);
                 platformPublishedDto.Event = "Platform_Published";
-                // _messageBusClient.PublishNewPlatform(platformPublishedDto);
+                messageBusClient.PublishNewPlatform(platformPublishedDto);
             }
             catch (Exception ex)
             {
