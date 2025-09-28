@@ -1,3 +1,4 @@
+using CommandsService.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 
@@ -18,12 +19,12 @@ var env = builder.Environment;
 // }
 // else
 // {
-//     Console.WriteLine("--> Using InMem Db");
-//     builder.Services.AddDbContext<AppDbContext>(opt =>
-//         opt.UseInMemoryDatabase("InMem"));
+     Console.WriteLine("--> Using InMem Db");
+     builder.Services.AddDbContext<AppDbContext>(opt =>
+         opt.UseInMemoryDatabase("InMem"));
 // }
 
-// builder.Services.AddScoped<IPlatformRepo, PlatformRepo>();
+builder.Services.AddScoped<ICommandRepo, CommandRepo>();
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddEndpointsApiExplorer();
@@ -35,12 +36,12 @@ builder.Services.AddSwaggerGen(c =>
 var app = builder.Build();
 
 // Configure Middleware
-if (app.Environment.IsDevelopment())
-{
+// if (app.Environment.IsDevelopment())
+// {
     app.UseDeveloperExceptionPage();
     app.UseSwagger();
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "CommandsService v1"));
-}
+// }
 
 app.UseRouting();
 app.MapControllers();

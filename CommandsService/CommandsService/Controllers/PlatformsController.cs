@@ -1,14 +1,20 @@
+using AutoMapper;
+using CommandsService.Data;
+using CommandsService.Dtos;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CommandsService.Controllers;
 
 [ApiController]
 [Route("api/commands/[controller]")]
-public class PlatformsController : ControllerBase
+public class PlatformsController(ICommandRepo commandRepo, IMapper mapper) : ControllerBase
 {
-    public PlatformsController()
+    [HttpGet]
+    public ActionResult<IEnumerable<PlatformreadDto>> GetPlatforms()
     {
-        
+        Console.WriteLine("--> Getting Platforms from CommandsService");
+        var platforms = commandRepo.GetAllPlatforms();
+        return Ok(mapper.Map<IEnumerable<PlatformreadDto>>(platforms));
     }
     
     [HttpPost]
