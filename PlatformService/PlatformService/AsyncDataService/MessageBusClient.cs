@@ -20,13 +20,13 @@ namespace PlatformService.AsyncDataService
                 HostName = _configuration["RabbitMQHost"],
                 Port = int.Parse(_configuration["RabbitMQPort"] ?? "5672")
             };
-            
+
             try
             {
                 _connection = factory.CreateConnection();
                 _channel = _connection.CreateModel();
 
-                _channel.ExchangeDeclare(exchange: "trigger", type: ExchangeType.Fanout);
+                _channel.ExchangeDeclare(exchange: "trigger", type: ExchangeType.Fanout, durable: true);
 
                 _connection.ConnectionShutdown += RabbitMQ_ConnectionShutdown;
 
@@ -50,7 +50,7 @@ namespace PlatformService.AsyncDataService
             else
             {
                 Console.WriteLine("--> RabbitMQ connection is closed, not sending");
-            }   
+            }
         }
 
         private void SendMessage(string message)
@@ -64,20 +64,20 @@ namespace PlatformService.AsyncDataService
                 routingKey: "",
                 basicProperties: null,
                 body: body);
-                
+
             Console.WriteLine($"--> We have sent {message}");
         }
 
         public void Dispose()
         {
             Console.WriteLine("MessageBus Disposed");
-            
+
             _channel?.Close();
             _channel?.Dispose();
-            
+
             _connection?.Close();
             _connection?.Dispose();
-            
+
             GC.SuppressFinalize(this);
         }
 
